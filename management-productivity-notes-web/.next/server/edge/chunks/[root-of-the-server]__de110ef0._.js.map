@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 23, "column": 0}, "map": {"version":3,"sources":["turbopack:///[project]/middleware.ts"],"sourcesContent":["import { clerkMiddleware, createRouteMatcher } from '@clerk/nextjs/server'\n\nconst isProtectedRoute = createRouteMatcher(['/dashboard(.*)', '/forum(.*)'])\n\nexport default clerkMiddleware(async (auth, req) => {\n    const { userId, redirectToSignIn } = await auth()\n\n    if (!userId && isProtectedRoute(req)) {\n        // Add custom logic to run before redirecting\n\n        return redirectToSignIn()\n    }\n})\n\nexport const config = {\n    matcher: [\n        // Skip Next.js internals and all static files, unless found in search params\n        '/((?!_next|[^?]*\\\\.(?:html?|css|js(?!on)|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|csv|docx?|xlsx?|zip|webmanifest)).*)',\n        // Always run for API routes\n        '/(api|trpc)(.*)',\n    ],\n}"],"names":[],"mappings":";;;;AAAA;AAAA;;AAEA,MAAM,mBAAmB,CAAA,GAAA,kLAAA,CAAA,qBAAkB,AAAD,EAAE;IAAC;IAAkB;CAAa;uCAE7D,CAAA,GAAA,qLAAA,CAAA,kBAAe,AAAD,EAAE,OAAO,MAAM;IACxC,MAAM,EAAE,MAAM,EAAE,gBAAgB,EAAE,GAAG,MAAM;IAE3C,IAAI,CAAC,UAAU,iBAAiB,MAAM;QAClC,6CAA6C;QAE7C,OAAO;IACX;AACJ;AAEO,MAAM,SAAS;IAClB,SAAS;QACL,6EAA6E;QAC7E;QACA,4BAA4B;QAC5B;KACH;AACL"}}]
+}

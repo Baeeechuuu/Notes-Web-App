@@ -1,0 +1,14 @@
+{
+  "/api/notes/[id]/route": "app/api/notes/[id]/route.js",
+  "/api/notes/deadlines/route": "app/api/notes/deadlines/route.js",
+  "/api/notes/route": "app/api/notes/route.js",
+  "/api/user/usage/route": "app/api/user/usage/route.js",
+  "/calendar/page": "app/calendar/page.js",
+  "/chat/page": "app/chat/page.js",
+  "/dashboard/page": "app/dashboard/page.js",
+  "/home/page": "app/home/page.js",
+  "/notes/create/page": "app/notes/create/page.js",
+  "/notes/page": "app/notes/page.js",
+  "/page": "app/page.js",
+  "/settings/page": "app/settings/page.js"
+}
